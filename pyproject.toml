@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayesian-watch"
+version = "0.1.0"
+description = "Online Welford statistics, EWMA/CUSUM drift alarms, and exact conjugate Bayesian change-point stream analyzer."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Subrat Sahu", email = "subratsahu195@gmail.com"}]
+dependencies = []
+
+[project.scripts]
+bayesian-watch = "bayesian_watch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
