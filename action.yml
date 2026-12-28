@@ -1,0 +1,21 @@
+name: "bayesian-watch"
+description: "Online Welford statistics, EWMA/CUSUM drift alarms, and exact conjugate Bayesian change-point stream analyzer."
+author: "Senku.exe"
+
+inputs:
+  args:
+    description: "CLI arguments passed to bayesian-watch"
+    required: false
+    default: "--help"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install and run bayesian-watch
+      shell: bash
+      env:
+        TOOL_ARGS: ${{ inputs.args }}
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        # shellcheck disable=SC2086
+        bayesian-watch $TOOL_ARGS
